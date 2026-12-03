@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>NYT Sudoku Game - Play Unlimited</title>
+        <meta name="description" content="NYT Sudoku is an unlimited daily numbers puzzle game with easy, medium and hard modes. Fill the 9x9 grid so every row column and box has 1 to 9.">
+        <link rel="canonical" href="https://www.sudokugame.io/">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <meta property="og:title" content="NYT Sudoku Game - Play Unlimited">
+        <meta property="og:description" content="NYT Sudoku is an unlimited daily numbers puzzle game with easy, medium and hard modes. Fill the 9x9 grid so every row column and box has 1 to 9.">
+        <meta property="og:type" content="website">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main>
+            <section class="play-section" aria-label="Sudoku game" data-latest-date>
+                <div class="game-meta" aria-label="Puzzle status">
+                    <div>
+                        <span class="meta-label">Date</span>
+                        <strong id="puzzle-date-label">Loading puzzle</strong>
+                    </div>
+                    <div>
+                        <span class="meta-label">Time</span>
+                        <strong id="game-time">0:00</strong>
+                    </div>
+                    <div>
+                        <span class="meta-label">Filled</span>
+                        <strong id="filled-count">0/81</strong>
+                    </div>
+                    <div>
+                        <span class="meta-label">Mistakes</span>
+                        <strong id="mistake-count">0</strong>
+                    </div>
+                </div>
+                <p class="game-status" id="game-status" role="status" aria-live="polite">Loading puzzle...</p>
+                <div class="game-container">
+                    <div class="board-wrap">
+                        <div class="sudoku-board" id="sudoku-board" role="grid" aria-label="Sudoku board"></div>
+                    </div>
+                    <aside class="control-panel" aria-label="Sudoku controls">
+                        <div class="mode-toggle" aria-label="Input mode">
+                            <button class="mode-button is-active" type="button" data-mode="normal">Normal</button>
+                            <button class="mode-button" type="button" data-mode="candidate">Candidate</button>
+                        </div>
+                        <div class="number-grid" aria-label="Number pad">
+                            <button type="button" data-number="1">1</button>
+                            <button type="button" data-number="2">2</button>
+                            <button type="button" data-number="3">3</button>
+                            <button type="button" data-number="4">4</button>
+                            <button type="button" data-number="5">5</button>
+                            <button type="button" data-number="6">6</button>
+                            <button type="button" data-number="7">7</button>
+                            <button type="button" data-number="8">8</button>
+                            <button type="button" data-number="9">9</button>
+                        </div>
+                        <div class="edit-row">
+                            <button class="erase-button" id="erase-button" type="button" aria-label="Erase selected cell">x</button>
+                            <button class="undo-button" id="undo-button" type="button" disabled>Undo</button>
+                        </div>
+                        <label class="candidate-check">
+                            <input id="auto-candidate" type="checkbox">
+                            <span>Auto Candidate Mode</span>
+                        </label>
+                    </aside>
+                </div>
+                <div class="puzzle-switcher" aria-label="Puzzle selection">
+                    <label class="date-picker">
+                        <span>Date</span>
+                        <input id="puzzle-date-input" type="date">
+                    </label>
+                    <button class="today-button" id="today-button" type="button">Today</button>
+                    <div class="difficulty-tabs" aria-label="Difficulty">
+                        <button class="difficulty-tab" type="button" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-tab" type="button" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-tab" type="button" data-difficulty="hard">Hard</button>
+                    </div>
+                    <button class="new-game-button" id="new-game-button" type="button">New Game</button>
+                </div>
+            </section>
+            <script src="app.js" defer></script>
+  
+            <div class="completion-modal" id="completion-modal" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
+                <div class="completion-dialog">
+                    <button class="completion-close" id="completion-close" type="button" aria-label="Close completion message">x</button>
+                    <p class="eyebrow">Puzzle complete</p>
+                    <h2 id="completion-title">Beautiful solve.</h2>
+                    <p class="completion-summary" id="completion-summary">You finished the puzzle.</p>
+                    <div class="completion-stats" aria-label="Solved puzzle stats">
+                        <div>
+                            <span>Time</span>
+                            <strong id="completion-time">0:00</strong>
+                        </div>
+                        <div>
+                            <span>Puzzle</span>
+                            <strong id="completion-puzzle">Easy</strong>
+                        </div>
+                        <div>
+                            <span>Mistakes</span>
+                            <strong id="completion-mistakes">0</strong>
+                        </div>
+                    </div>
+                    <label class="share-box">
+                        <span>Share message</span>
+                        <textarea id="share-message" readonly rows="4"></textarea>
+                    </label>
+                    <div class="completion-actions">
+                        <button class="share-button" id="share-result" type="button">Share</button>
+                        <button class="copy-button" id="copy-result" type="button">Copy</button>
+                        <button class="play-again-button" id="play-again" type="button">New Game</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
