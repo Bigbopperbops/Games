@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Pips Game is an unlimited free online domino puzzle inspired by NYT. Place dominoes strategically to solve puzzles from easy to hard challenges." />
+    <link rel="canonical" href="https://www.pipsgame.io/" />
+    <title>Pips Game - Play Unlimited (200+ New Puzzles)</title>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X961QVSGB9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X961QVSGB9');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.pipsgame.io/#organization",
+      "name": "Pips Game",
+      "url": "https://www.pipsgame.io/",
+      "logo": "https://www.pipsgame.io/new-images/pips.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.pipsgame.io/#website",
+      "url": "https://www.pipsgame.io/",
+      "name": "Pips Game",
+      "publisher": {
+        "@id": "https://www.pipsgame.io/#organization"
+      }
+    }
+  ]
+}
+</script>
+
+  <!-- PLACE THIS SECTION INSIDE OF YOUR HEAD TAGS -->
+<!-- Below is a recommended list of pre-connections, which allow the network to establish each connection quicker, speeding up response times and improving ad performance. -->
+<link rel="preconnect" href="https://a.pub.network/" crossorigin />
+<link rel="preconnect" href="https://b.pub.network/" crossorigin />
+<link rel="preconnect" href="https://c.pub.network/" crossorigin />
+<link rel="preconnect" href="https://d.pub.network/" crossorigin />
+<link rel="preconnect" href="https://btloader.com/" crossorigin />
+<link rel="preconnect" href="https://api.btloader.com/" crossorigin />
+<!-- Below is a link to a CSS file that accounts for Cumulative Layout Shift, a new Core Web Vitals subset that Google uses to help rank your site in search -->
+<!-- The file is intended to eliminate the layout shifts that are seen when ads load into the page. If you don't want to use this, simply remove this file -->
+<!-- To find out more about CLS, visit https://web.dev/vitals/ -->
+<link rel="stylesheet" href="https://a.pub.network/pipsgame-io/cls.css">
+<script data-cfasync="false" type="text/javascript">
+  var freestar = freestar || {};
+  freestar.queue = freestar.queue || [];
+  freestar.config = freestar.config || {};
+  freestar.config.enabled_slots = [];
+  freestar.initCallback = function () { (freestar.config.enabled_slots.length === 0) ? freestar.initCallbackCalled = false : freestar.newAdSlots(freestar.config.enabled_slots) }
+</script>
+<script src="https://a.pub.network/pipsgame-io/pubfig.min.js" data-cfasync="false" async></script>
+ 
+
+
+    <style>
+      body {
+        background-color: #f4f2ef;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #333;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+      .mt-8 {
+        margin-top: 2rem;
+      }
+      .mb-2 {
+        margin-bottom: 0.5rem;
+      }
+      .mb-3 {
+        margin-bottom: 0.75rem;
+      }
+      .mb-4 {
+        margin-bottom: 1rem;
+      }
+      .mb-8 {
+        margin-bottom: 2rem;
+      }
+      .mx-auto {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .px-4 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .py-8 {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+      .p-4 {
+        padding: 1rem;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .text-left {
+        text-align: left;
+      }
+      .max-w-2xl {
+        max-width: 42rem;
+      }
+      .max-w-4xl {
+        max-width: 56rem;
+      }
+      .w-full {
+        width: 100%;
+      }
+      .text-2xl {
+        font-size: 1.5rem;
+      }
+      .text-xl {
+        font-size: 1.25rem;
+      }
+      .text-lg {
+        font-size: 1.125rem;
+      }
+      .text-xs {
+        font-size: 0.75rem;
+      }
+      .font-bold {
+        font-weight: 700;
+      }
+      .text-gray-800 {
+        color: #2d3748;
+      }
+      .text-gray-700 {
+        color: #4a5568;
+      }
+      .text-gray-500 {
+        color: #718096;
+      }
+      .bg-white {
+        background-color: #ffffff;
+      }
+      /* Rules card follows the active game theme */
+      .rules-card {
+        background-color: transparent;
+      }
+      .rules-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .rules-header h2 {
+        margin-bottom: 0;
+      }
+      .rules-toggle {
+        flex: none;
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 700;
+        line-height: 1.2;
+        padding: 0.4rem 0.9rem;
+        border: 1px solid #c5c6ce;
+        border-radius: 50px;
+        background-color: #ffffff;
+        color: #374151;
+        cursor: pointer;
+      }
+      .rules-toggle:hover {
+        background-color: #f3f4f6;
+      }
+      body[data-theme="dark"] .rules-toggle {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: #e5e7eb;
+      }
+      body[data-theme="dark"] .rules-toggle:hover {
+        background-color: #4b5563;
+      }
+      body[data-theme="neon"] .rules-toggle {
+        background-color: #1a1a1a;
+        border-color: #00ffff;
+        color: #00ffff;
+      }
+      .rules-body {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+      .rules-body[hidden] {
+        display: none;
+      }
+      .rules-media,
+      .rules-text {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      @media (max-width: 767px) {
+        .rules-body {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+        }
+      }
+      body[data-theme="dark"] .rules-card {
+        background-color: #2d2d2d;
+      }
+      body[data-theme="neon"] .rules-card {
+        background-color: #141414;
+      }
+      body[data-theme="dark"] .rules-card h2,
+      body[data-theme="neon"] .rules-card h2 {
+        color: #f3f4f6;
+      }
+      body[data-theme="dark"] .rules-card p,
+      body[data-theme="dark"] .rules-card li,
+      body[data-theme="neon"] .rules-card p,
+      body[data-theme="neon"] .rules-card li {
+        color: #d1d5db;
+      }
+      body[data-theme="dark"] .rules-card .lg-sum,
+      body[data-theme="neon"] .rules-card .lg-sum,
+      body[data-theme="dark"] .rules-card .lg-prod,
+      body[data-theme="neon"] .rules-card .lg-prod {
+        color: #fb923c !important;
+      }
+      body[data-theme="dark"] .rules-card .lg-eq,
+      body[data-theme="neon"] .rules-card .lg-eq,
+      body[data-theme="dark"] .rules-card .lg-neq,
+      body[data-theme="neon"] .rules-card .lg-neq {
+        color: #a78bfa !important;
+      }
+      body[data-theme="dark"] .rules-card .lg-less,
+      body[data-theme="neon"] .rules-card .lg-less {
+        color: #60a5fa !important;
+      }
+      body[data-theme="dark"] .rules-card .lg-gt,
+      body[data-theme="neon"] .rules-card .lg-gt {
+        color: #fb7185 !important;
+      }
+      body[data-theme="dark"] .rules-card .lg-even,
+      body[data-theme="neon"] .rules-card .lg-even {
+        color: #34d399 !important;
+      }
+      body[data-theme="dark"] .rules-card .lg-odd,
+      body[data-theme="neon"] .rules-card .lg-odd {
+        color: #f87171 !important;
+      }
+      body[data-theme="dark"] .rules-card .lg-nosix,
+      body[data-theme="neon"] .rules-card .lg-nosix {
+        color: #c084fc !important;
+      }
+      body[data-theme="dark"] .rules-card .lg-prime,
+      body[data-theme="neon"] .rules-card .lg-prime {
+        color: #38bdf8 !important;
+      }
+      .rounded-xl {
+        border-radius: 0.75rem;
+      }
+      .shadow-md {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+      .list-disc {
+        list-style-type: disc;
+        padding-left: 1.25rem;
+      }
+      .space-y-2 > * + * {
+        margin-top: 0.5rem;
+      }
+      .space-y-3 > * + * {
+        margin-top: 0.75rem;
+      }
+      .pl-5 {
+        padding-left: 1.25rem;
+      }
+      .mt-2 {
+        margin-top: 0.5rem;
+      }
+      a {
+        color: #718096;
+        text-decoration: none;
+      }
+      a:hover {
+        color: #4a5568;
+        text-decoration: underline;
+      }
+      strong {
+        font-weight: 700;
+      }
+      @media (min-width: 640px) {
+        .sm\:text-3xl {
+          font-size: 1.875rem;
+        }
+        .sm\:p-6 {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+
+    <!-- ===== Play Other Games — self-contained, scoped styles ===== -->
+    <style>
+      .other-games-embed,
+      .other-games-embed * {
+        box-sizing: border-box !important;
+      }
+
+      .other-games-embed {
+        width: 100% !important;
+        background: #f4f2ef !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+      }
+
+      .other-games-embed .inner-wrapper {
+        width: 600px !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 40px 20px 40px !important;
+        text-align: center !important;
+      }
+
+      .other-games-embed .other-games-heading {
+        display: block !important;
+        margin: 0 0 10px !important;
+        color: #13141c !important;
+        font-size: 16px !important;
+        font-weight: 400 !important;
+        line-height: 1.3 !important;
+      }
+
+      .other-games-embed .games {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+      }
+
+      .other-games-embed .games a {
+        text-decoration: none !important;
+      }
+
+      .other-games-embed .othergame-item {
+        width: 200px !important;
+        margin: 15px !important;
+        background: #fff !important;
+        box-shadow: 0 5px 20px rgba(0,0,0,.07) !important;
+        border-radius: 10px !important;
+        text-decoration: none !important;
+        transition: all 0.3s !important;
+        display: block !important;
+      }
+
+      .other-games-embed .othergame-item__img {
+        height: 133px !important;
+        border-radius: 10px 10px 0 0 !important;
+        overflow: hidden !important;
+      }
+
+      .other-games-embed .othergame-item__img img {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        transform: scale(1) !important;
+        transition: transform .35s !important;
+      }
+
+      .other-games-embed .othergame-item__info {
+        padding: 10px 15px 15px !important;
+      }
+
+      .other-games-embed .othergame-item__title {
+        color: #13141c !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        margin-bottom: 5px !important;
+        transition: .3s !important;
+      }
+
+      .other-games-embed .othergame-item__text {
+        color: #7e8399 !important;
+        font-size: 13px !important;
+        line-height: 18px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .other-games-embed .othergame-item__bottom {
+        display: flex !important;
+        justify-content: center !important;
+      }
+
+      .other-games-embed .othergame-item__play {
+        color: #13141c !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        background: #fff !important;
+        padding: 8px 54px !important;
+        border-radius: 50px !important;
+        border: 1px solid #c5c6ce !important;
+        transition: .3s !important;
+      }
+
+      /* Hover states */
+      .other-games-embed .othergame-item:hover {
+        box-shadow: 0 5px 20px rgba(0,0,0,.15) !important;
+      }
+      .other-games-embed .othergame-item:hover .othergame-item__play {
+        color: #fff !important;
+        background: #57ac57 !important;
+        border: 1px solid #57ac57 !important;
+      }
+      .other-games-embed .othergame-item:hover .othergame-item__title {
+        color: #57ac57 !important;
+      }
+      .other-games-embed .othergame-item:hover .othergame-item__img img {
+        transform: scale(1.15) !important;
+      }
+
+      /* Mobile */
+      @media (max-width: 767px) {
+        .other-games-embed .othergame-item {
+          width: 160px !important;
+          margin: 10px !important;
+        }
+        .other-games-embed .othergame-item__img {
+          height: 107px !important;
+        }
+        .other-games-embed .othergame-item__title {
+          font-size: 16px !important;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="app2.js"></script>
+    <link rel="stylesheet" crossorigin href="style.css">
+  </head>
+  <body>
+    <!-- React App Container with responsive min-height -->
+    <main>
+      <div id="root"></div>
+      
+
+      
+    </main>
+
+    <!-- Play Other Games -->
+
+    <div class="container mx-auto px-4 py-8">
+      <!-- Game Introduction -->
+      <div class="mt-8 text-center max-w-4xl mx-auto">
+
+        
+        <!-- How to Play Section -->
+        <div class="rules-card p-4 sm:p-6 rounded-xl shadow-md text-left">
+          <div class="rules-header">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">How to Play</h2>
+            <button id="rules-toggle" class="rules-toggle" type="button" aria-expanded="false" aria-controls="rules-body">Show rules</button>
+          </div>
+          <div class="rules-body" id="rules-body" hidden>
+            <div class="rules-media">
+              <img src="/pipsgame.png" alt="Pips Game" title="Pips Game" class="w-full rounded-lg shadow-sm" width="894" height="591" loading="lazy" />
+            </div>
+            <div class="rules-text">
+          <p class="text-gray-700 mb-4">Fill the entire board with all the dominoes to meet the conditions.</p>
+          
+          <ul class="list-disc pl-5 space-y-3 text-gray-700">
+            <li>
+              <strong>Tap to rotate</strong> dominoes before placing them on the board.
+            </li>
+            <li>
+              <strong>Drag and drop</strong> dominoes onto the board to fill all spaces. DO NOT press dominoes too long, just drag.
+            </li>
+            <li>
+              <strong>Click placed dominoes</strong> to select and click again to remove them from the board.
+            </li>
+            <li>
+              <strong>Colored regions</strong> have conditions attached to their bottom right that must be fulfilled:
+              <ul class="list-disc pl-5 mt-2 space-y-2">
+                <li>
+                  <strong class="lg-sum" style="color: #92400e;">Number (2):</strong> Dots must add up to this number
+                </li>
+                <li>
+                  <strong class="lg-eq" style="color: #6b21a8;">Equal (=):</strong> Dots in this region must all be the same number
+                </li>
+                <li>
+                  <strong class="lg-neq" style="color: #6b21a8;">Not Equal (≠):</strong> Dots in this region must all be different numbers
+                </li>
+                <li>
+                  <strong class="lg-less" style="color: #1e40af;">&lt;8:</strong> Dots must sum to less than this number
+                </li>
+                <li>
+                  <strong class="lg-gt" style="color: #be185d;">&gt;2:</strong> Dots must sum to more than this number
+                </li>
+                <li>
+                  <strong class="lg-even" style="color: #059669;">E:</strong> Sum must be Even
+                </li>
+                <li>
+                  <strong class="lg-odd" style="color: #dc2626;">OD:</strong> Sum must be Odd
+                </li>
+                <li>
+                  <strong class="lg-nosix" style="color: #7c3aed;">∅6:</strong> No 6s allowed (no dot value can be 6)
+                </li>
+                <li>
+                  <strong class="lg-prod" style="color: #ea580c;">×12:</strong> Product equals 12 (multiply all dots to get 12)
+                </li>
+                <li>
+                  <strong class="lg-prime" style="color: #0891b2;">P:</strong> Prime numbers only (dots must be 2, 3, or 5)
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Complete the puzzle</strong> by placing all dominoes so that every region's condition is satisfied.
+            </li>
+          </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Changelog Section -->
+      <section id="changelog" class="w-full max-w-3xl mx-auto mt-12 mb-8">
+      </section>
+
+    </div>
+
+    <script>
+      (function () {
+        var themes = ["classic", "dark", "ocean", "forest", "sunset", "neon", "pastel"];
+        function readTheme() {
+          var t = null;
+          try {
+            t = new URLSearchParams(window.location.search).get("theme");
+          } catch (e) {}
+          if (!t) {
+            try {
+              t = localStorage.getItem("dominoPuzzle_theme");
+            } catch (e) {}
+          }
+          return themes.indexOf(t) > -1 ? t : "classic";
+        }
+        function applyTheme() {
+          if (document.body) document.body.setAttribute("data-theme", readTheme());
+        }
+        var pushState = window.history.pushState;
+        window.history.pushState = function () {
+          var result = pushState.apply(this, arguments);
+          applyTheme();
+          return result;
+        };
+        window.addEventListener("popstate", applyTheme);
+        window.addEventListener("DOMContentLoaded", applyTheme);
+        applyTheme();
+
+        var toggle = document.getElementById("rules-toggle");
+        var rulesBody = document.getElementById("rules-body");
+        if (toggle && rulesBody) {
+          toggle.addEventListener("click", function () {
+            var opening = rulesBody.hasAttribute("hidden");
+            if (opening) {
+              rulesBody.removeAttribute("hidden");
+            } else {
+              rulesBody.setAttribute("hidden", "");
+            }
+            toggle.textContent = opening ? "Hide rules" : "Show rules";
+            toggle.setAttribute("aria-expanded", opening ? "true" : "false");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
