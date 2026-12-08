@@ -1,0 +1,100 @@
+	<!DOCTYPE html>
+<!--[if lt IE 10]> <html  lang="en-US" class="iex"> <![endif]-->
+<!--[if (gt IE 10)|!(IE)]><!-->
+<html lang="en-US" prefix="og: http://ogp.me/ns#">
+<!--<![endif]-->
+    <head>
+        
+        <meta charset="utf-8" />
+        <title>Spelling Bee Unlimited - Free Game</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+        <meta name="description" content="Play Spelling Bee in Unlimited mode. Now you have access to more than one game per day. Use the unlimited version to practice finding words." />
+        <meta name="keywords" content="spelling bee unlimited, spelling bee free, spellbee, spell words, spelling queen, pangram game" />
+        <meta property="og:title" content="Spelling Bee Unlimited - Free Game">
+        <meta property="og:description" content="Play Spelling Bee in Unlimited mode. Now you have access to more than one game per day. Use the unlimited version to practice finding words.">
+        <meta property="og:locale" content="en-US">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://spellsbee.com">
+        <meta property="og:site_name" content="Spelling Bee Unlimited - Free Game">
+        <meta property="og:width" content="1024">
+        <meta property="og:height" content="1024">
+        <meta property="og:image" content="https://spellsbee.com/images/spelling-bee.jpg">
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Spelling Bee Unlimited - Free Game" />
+        <meta name="twitter:description" content="Play Spelling Bee in Unlimited mode. Now you have access to more than one game per day. Use the unlimited version to practice finding words." />
+        <meta name="twitter:image" content="https://spellsbee.com/images/spelling-bee.jpg">  
+        
+        <link rel="shortcut icon" href="/images/id/favicon.ico">
+
+<link href="/css/style.css?v4.3" rel="stylesheet" type="text/css" id="theme-opt" />
+
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/images/id/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/id/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/id/favicon-16x16.png?v=2">
+<link rel="manifest" href="/images/id/site.webmanifest">
+<link rel="mask-icon" href="/images/id/safari-pinned-tab.svg?v=2" color="#e1cf1f">
+<meta name="msapplication-TileColor" content="#ffc40d">
+<meta name="theme-color" content="#ffffff">
+
+	<script defer="defer" src="/static/js/main.b939ea1b.js"></script>
+	<link href="/static/css/main.82326226.css" rel="stylesheet">
+    
+    </head>
+<body class="beta beta-page words-top unboxed">
+
+<script>
+    // Apply the saved look before the first paint so the board never flashes the
+    // wrong layout. The <body> ships with the new-design defaults; this only strips
+    // classes back for people who customised things (or a dev on ?design=classic).
+    (function () {
+        try {
+            var body = document.body, cl = body.classList;
+            var qp = new URLSearchParams(location.search).get('design');
+            if (qp === 'classic') localStorage.setItem('design', 'classic');
+            else if (qp === 'new') localStorage.removeItem('design');
+
+            var dark = !!JSON.parse(localStorage.getItem('darkTheme') || '{}').darkTheme;
+            if (dark) cl.add('dark');
+
+            if (localStorage.getItem('design') === 'classic') {
+                cl.remove('beta', 'beta-page', 'words-top', 'unboxed');
+                return;
+            }
+
+            var hasAp = localStorage.getItem('appearance') !== null;
+            var ap = JSON.parse(localStorage.getItem('appearance') || '{}');
+
+            // One-time clean-up of a preference nobody chose: the card used to be
+            // the default and was saved on first visit, so a stored `true` says
+            // nothing about intent. Same job as resetStaleBoxedLayout() in
+            // game/src/helper/migrations.ts, done here so the card never flashes.
+            if (localStorage.getItem('boxedReset') !== '1') {
+                if (ap.boxedLayout === true) {
+                    ap.boxedLayout = false;
+                    localStorage.setItem('appearance', JSON.stringify(ap));
+                }
+                localStorage.setItem('boxedReset', '1');
+            }
+
+            if (ap.boxedLayout === true) cl.remove('unboxed');
+            // New players get the side list (PersistenceStore picks the same default).
+            if (ap.wordsLayout === 'side' || !hasAp) cl.remove('words-top');
+
+            // Keep in sync with BG_COLORS in game/src/model/Settings.ts. White is the
+            // default, so anyone who hasn't picked a background gets it too.
+            var bgMap = { white: '#ffffff', warm: '#e6ddc7', mist: '#e8edf2' };
+            var bc = ap.bgColor || 'white';
+            if (!dark && bgMap[bc]) body.style.setProperty('--beta-page', bgMap[bc]);
+        } catch (e) {}
+    })();
+</script>
+
+	<noscript>You need to enable JavaScript to run this app.</noscript>
+	<div id="root" mode="unlimited"></div>
+
+</body>
+</html>
