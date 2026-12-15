@@ -6,11 +6,8 @@ const DISC_NAME = 'sms.rvz';
 const DISC_CHUNK_PREFIX = 'disc.rvz.part';
 const WASM_CHUNK_PREFIX = 'sms.wasm.part';
 const EXPECTED_ID = 'GMSE01';
-// RawGit-style proxy (raw.githack.com) serves the large parts from the GitHub repo.
-const RAW_BASE = 'https://raw.githack.com/AlexBoops/smsrip/main/';
-const rawUrl = (name) => RAW_BASE + name;
-// jsDelivr CDN serves the remaining engine files from the GitHub repo.
-const CDN_BASE = 'https://cdn.jsdelivr.net/gh/AlexBoops/smsrip@main/';
+// GitHub raw content serves the engine files from the GitHub repo.
+const CDN_BASE = 'https://raw.githubusercontent.com/AlexBoops/smsrip/main/';
 const cdnUrl = (name) => CDN_BASE + name;
 
 const $ = (id) => document.getElementById(id);
@@ -411,7 +408,7 @@ async function prepareDisc() {
   setProgress(0);
   for (;; part++) {
     const chunkNum = String(part).padStart(4, '0');
-    const chunkUrl = rawUrl(`${DISC_CHUNK_PREFIX}${chunkNum}`);
+    const chunkUrl = cdnUrl(`${DISC_CHUNK_PREFIX}${chunkNum}`);
     const localUrl = `${DISC_CHUNK_PREFIX}${chunkNum}`;
     message.textContent = `Downloading disc part ${part}...`;
 
@@ -461,7 +458,7 @@ async function prepareWasm() {
   let part = 1;
   for (;; part++) {
     const chunkNum = String(part).padStart(4, '0');
-    const chunkUrl = rawUrl(`${WASM_CHUNK_PREFIX}${chunkNum}`);
+    const chunkUrl = cdnUrl(`${WASM_CHUNK_PREFIX}${chunkNum}`);
     const localUrl = `${WASM_CHUNK_PREFIX}${chunkNum}`;
     let res = null;
     for (const url of [chunkUrl, localUrl]) {
@@ -476,7 +473,7 @@ async function prepareWasm() {
     if (!res || !res.ok) {
       if (part > 1) break;
       // If wasm wasn't split, fallback to direct wasm file
-      for (const direct of [rawUrl('sms.wasm'), 'sms.wasm']) {
+      for (const direct of [cdnUrl('sms.wasm'), 'sms.wasm']) {
         try {
           const directRes = await fetch(direct);
           if (directRes.ok) return direct;
