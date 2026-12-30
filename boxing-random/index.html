@@ -1,0 +1,162 @@
+<!-- 1765965608186 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <script>
+    (function () {
+        // Save the real browser APIs before the cloner patch scripts run.
+        window.__cdnNative = {
+            fetch: window.fetch.bind(window),
+            Worker: window.Worker,
+            scriptSrc: Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, "src"),
+            imgSrc: Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src"),
+            setAttribute: Element.prototype.setAttribute,
+            createElement: document.createElement,
+            xhrOpen: XMLHttpRequest.prototype.open
+        };
+    })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/patch/_cloner-v3-39.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/patch/_cloner-monitor-v1-16.js?/freezenova=ubg66ez/boxing-random/"></script>
+    <script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/patch/freezenova/_cloner.js"></script>
+    <script>
+    (function () {
+        var N = window.__cdnNative;
+        if (!N) return;
+
+        // Put the native APIs back. The cloner expects all game files to sit
+        // next to index.html, but only the changed files stay local.
+        window.fetch = N.fetch;
+        window.Worker = N.Worker;
+        Element.prototype.setAttribute = N.setAttribute;
+        document.createElement = N.createElement;
+        XMLHttpRequest.prototype.open = N.xhrOpen;
+        Object.defineProperty(HTMLImageElement.prototype, "src", N.imgSrc);
+
+        // Files changed for this build, kept local.
+        var LOCAL = {"data.json": true, "scripts/c3runtime.js": true};
+        // All other (unchanged) files come from these CDNs.
+        var CDN = [
+            "https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/",
+            "https://raw.githubusercontent.com/ahrdevelopers/boxing-random/main/"
+        ];
+        var nativeFetch = N.fetch;
+        var nativeWorker = N.Worker;
+        var nativeScriptSrc = N.scriptSrc;
+        var baseDir = location.pathname.replace(/[^\/]*$/, "");
+
+        function localPath(input) {
+            var raw = null;
+            if (typeof input === "string") raw = input;
+            else if (input instanceof URL) raw = input.href;
+            else if (input && typeof input.url === "string") raw = input.url;
+            if (!raw) return null;
+            if (/^(?:data|blob|javascript):/i.test(raw)) return null;
+            var path, search = "";
+            if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(raw)) {
+                try {
+                    var u = new URL(raw, location.href);
+                    if (u.origin !== location.origin) return null;
+                    path = u.pathname;
+                    search = u.search;
+                } catch (e) {
+                    return null;
+                }
+            } else {
+                var q = raw.indexOf("?");
+                path = q < 0 ? raw : raw.slice(0, q);
+                search = q < 0 ? "" : raw.slice(q);
+            }
+            if (baseDir !== "/" && path.indexOf(baseDir) === 0) path = path.slice(baseDir.length);
+            path = path.replace(/^\.?\/+/, "");
+            return {path: path, search: search};
+        }
+
+        function route(input) {
+            var r = localPath(input);
+            if (!r || LOCAL[r.path]) return null;
+            return {
+                primary: CDN[0] + r.path + r.search,
+                fallback: CDN[1] + r.path + r.search
+            };
+        }
+
+        // Scripts: changed files stay local, other scripts load from CDN.
+        Object.defineProperty(HTMLScriptElement.prototype, "src", {
+            configurable: true,
+            enumerable: nativeScriptSrc.enumerable,
+            get: function () { return nativeScriptSrc.get.call(this); },
+            set: function (value) {
+                var r = route(value);
+                nativeScriptSrc.set.call(this, r ? r.primary : value);
+            }
+        });
+
+        // fetch: try jsDelivr first, then raw.githubusercontent.com.
+        window.fetch = function (input, init) {
+            var r = route(input);
+            if (!r) return nativeFetch(input, init);
+            function target(url) {
+                if (typeof Request !== "undefined" && input instanceof Request) {
+                    return new Request(url, input);
+                }
+                return url;
+            }
+            return nativeFetch(target(r.primary), init).then(function (res) {
+                if (res && res.ok) return res;
+                return nativeFetch(target(r.fallback), init).catch(function () { return res; });
+            }).catch(function () {
+                return nativeFetch(target(r.fallback), init);
+            });
+        };
+
+        // Workers: load worker scripts from CDN through a blob shim.
+        function CDNWorker(url, opts) {
+            var r = route(url);
+            if (!r) return new nativeWorker(url, opts);
+            var code = "try{importScripts(" + JSON.stringify(r.primary) + ");}catch(e){importScripts(" + JSON.stringify(r.fallback) + ");}";
+            var blobUrl = URL.createObjectURL(new Blob([code], {type: "application/javascript"}));
+            return new nativeWorker(blobUrl, opts);
+        }
+        CDNWorker.prototype = nativeWorker.prototype;
+        window.Worker = CDNWorker;
+    })();
+    </script>
+
+<meta charset="UTF-8">
+<title>Boxing Random</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+
+<meta name="generator" content="Construct 3">
+
+	<link rel="manifest" href="appmanifest.json">
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/style.css">
+
+<script>
+window.addEventListener("keydown", function(e) {
+    // space and arrow keys
+    if([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
+        e.preventDefault();
+    }
+}, false);
+</script>
+
+</head>
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+<div id="fb-root"></div>
+	<script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/box2d.wasm.js"></script>
+	<noscript>
+		<div id="notSupportedWrap">
+			<h2 id="notSupportedTitle">This content requires JavaScript</h2>
+			<p class="notSupportedMessage">JavaScript appears to be disabled. Please enable it to view this content.</p>
+		</div>
+	</noscript>
+	<script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/scripts/supportcheck.js"></script>
+	<script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/scripts/offlineclient.js"></script>
+	<script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/scripts/main.js"></script>
+	<script src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/scripts/register-sw.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/ahrdevelopers/boxing-random@main/patch/cloudflare/beacon.min.js?https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" __integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"9af5925971ccfdee","version":"2025.9.1","r":1,"token":"1e8895a8b80842338a40a4bfc93bbb53","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}}}' crossorigin="anonymous"></script>
+</body>
+</html>
